@@ -15,7 +15,7 @@ reload: env
 
 # List Cloudflare secrets missing from api/.env
 env:
-    cd api && pywrangler secret list --format json 2>/dev/null | python3 -c "import json, sys; t = sys.stdin.read(); have = {l.split('=')[0].strip() for l in open('.env') if '=' in l}; missing = [s['name'] for s in json.loads(t[t.index('['):]) if s['name'] not in have]; print('Missing in api/.env: ' + ', '.join(missing) if missing else 'api/.env has every Cloudflare secret')"
+    @cd api && pywrangler secret list --format json 2>/dev/null | python3 -c "import json, sys; t = sys.stdin.read(); have = {l.split('=')[0].strip() for l in open('.env') if '=' in l}; missing = [s['name'] for s in json.loads(t[t.index('['):]) if s['name'] not in have]; print('Missing in api/.env:\n' + '\n'.join('  ' + m for m in missing) if missing else 'api/.env has every Cloudflare secret')"
 
 # Deploy the Worker, then build and deploy web to Pages
 deploy:
