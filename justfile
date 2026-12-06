@@ -6,8 +6,9 @@ reload: env
     #!/usr/bin/env zsh
     trap 'kill 0' EXIT INT
     (cd api && pywrangler dev) &
-    (cd app && flutter run -d web-server --web-port 5173) &
-    until curl -sf -o /dev/null localhost:8787/api && curl -sf -o /dev/null localhost:5173; do sleep 1; done
+    app_log=$(mktemp)
+    (cd app && flutter run -d web-server --web-port 5173 | tee $app_log) &
+    until curl -sf -o /dev/null localhost:8787/api && grep -q 'is being served at' $app_log; do sleep 1; done
     open -a "Google Chrome" http://localhost:5173
     print "\nAPI: http://localhost:8787\nApp: http://localhost:5173\n"
     wait
