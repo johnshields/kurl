@@ -55,6 +55,17 @@ flutter run
 
 Debug builds probe `localhost:8787` and fall back to prod if the worker is offline.
 
+## Commands
+
+```
+just reload          # Run API and app locally, opens the app in Chrome
+just test            # Run API tests, optionally a path or -k filter
+just env             # List Cloudflare secrets missing from api/.env
+just deploy          # Deploy the Worker, then build and deploy web to Pages
+just sql "<query>"   # Run SQL against remote D1
+just logs            # Stream live Worker logs
+```
+
 ## License
 
 [MIT](LICENSE)
