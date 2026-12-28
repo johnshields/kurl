@@ -31,7 +31,9 @@ Production secrets are set via `pywrangler secret put <NAME>`.
 
 ## Self-hosting
 
-A resolver-only instance needs a Cloudflare account, a KV namespace and keys for the platforms to support.
+Quickest: the button in the [root README](../README.md#host-your-own).
+
+By hand, a resolver-only instance needs a Cloudflare account, a KV namespace and platform keys.
 
 1. Create the cache: `pywrangler kv namespace create CACHE`
 2. In `wrangler.toml`, replace the `kv_namespaces` id and remove the `d1_databases` and `send_email` blocks
