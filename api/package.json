@@ -1,0 +1,93 @@
+{
+  "name": "kurl-api",
+  "private": true,
+  "scripts": {
+    "db:schemas": "for f in src/db/schemas/*.sql; do npx wrangler d1 execute kurl --remote --yes --file=\"$f\" || exit 1; done",
+    "deploy": "npm run db:schemas && uvx --from workers-py pywrangler deploy"
+  },
+  "cloudflare": {
+    "bindings": {
+      "CACHE": {
+        "description": "Caches resolved tracks. Leave as create new."
+      },
+      "kurl": {
+        "description": "Accounts and analytics. Leave as create new, the tables are set up on deploy."
+      },
+      "KURL_API_KEY": {
+        "description": "Password for the `/admin` page. Any long random string, e.g. from `openssl rand -hex 32`."
+      },
+      "APP_CLIENT_TOKEN": {
+        "description": "Optional. Leave empty to let any app use this instance."
+      },
+      "SPOTIFY_CLIENT_ID": {
+        "description": "Optional. From [developer.spotify.com](https://developer.spotify.com/dashboard). Spotify is resolved through fallbacks when empty."
+      },
+      "SPOTIFY_CLIENT_SECRET": {
+        "description": "Optional. Pairs with `SPOTIFY_CLIENT_ID`."
+      },
+      "APPLE_TEAM_ID": {
+        "description": "Optional. Apple Music key from an Apple Developer account."
+      },
+      "APPLE_KEY_ID": {
+        "description": "Optional. Pairs with `APPLE_TEAM_ID`."
+      },
+      "APPLE_PRIVATE_KEY": {
+        "description": "Optional. Pairs with `APPLE_TEAM_ID`."
+      },
+      "TIDAL_CLIENT_ID": {
+        "description": "Optional. From [developer.tidal.com](https://developer.tidal.com)."
+      },
+      "TIDAL_CLIENT_SECRET": {
+        "description": "Optional. Pairs with `TIDAL_CLIENT_ID`."
+      },
+      "YOUTUBE_API_KEY": {
+        "description": "Optional. YouTube Data API key from Google Cloud."
+      },
+      "SOUNDCLOUD_CLIENT_ID": {
+        "description": "Optional. From a SoundCloud app."
+      },
+      "SOUNDCLOUD_CLIENT_SECRET": {
+        "description": "Optional. Pairs with `SOUNDCLOUD_CLIENT_ID`."
+      },
+      "GENIUS_ACCESS_TOKEN": {
+        "description": "Optional. From [genius.com/api-clients](https://genius.com/api-clients)."
+      },
+      "ODESLI_API_KEY": {
+        "description": "Optional. Raises the Odesli fallback rate limit."
+      },
+      "SESSION_SECRET": {
+        "description": "Optional, accounts only. Any long random string."
+      },
+      "TOKEN_ENCRYPTION_KEY": {
+        "description": "Optional, accounts only. 64 hex characters, e.g. from `openssl rand -hex 32`."
+      },
+      "MESSAGE_ENCRYPTION_KEY": {
+        "description": "Optional, accounts only. 64 hex characters, e.g. from `openssl rand -hex 32`."
+      },
+      "SPOTIFY_REDIRECT_URI": {
+        "description": "Optional, Spotify sign-in only."
+      },
+      "SPOTIFY_APP_REDIRECT_URL": {
+        "description": "Optional, Spotify sign-in only."
+      },
+      "SOUNDCLOUD_REDIRECT_URI": {
+        "description": "Optional, SoundCloud sign-in only."
+      },
+      "SOUNDCLOUD_APP_REDIRECT_URL": {
+        "description": "Optional, SoundCloud sign-in only."
+      },
+      "GOOGLE_CLIENT_ID": {
+        "description": "Optional, Google sign-in only."
+      },
+      "GOOGLE_CLIENT_SECRET": {
+        "description": "Optional, Google sign-in only."
+      },
+      "GOOGLE_REDIRECT_URI": {
+        "description": "Optional, Google sign-in only."
+      },
+      "GOOGLE_APP_REDIRECT_URL": {
+        "description": "Optional, Google sign-in only."
+      }
+    }
+  }
+}

@@ -7,6 +7,15 @@ Cross-platform music link resolver built with Flutter and Python on Cloudflare W
 <img width="2196" height="1450" alt="image" src="https://github.com/user-attachments/assets/6aad45ca-9f3d-49e2-b9f4-28e68f1f8182" />
 
 
+## Host your own
+
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/johnshields/kurl/tree/main/api)
+
+1. Sign in to Cloudflare
+2. Connect GitHub when asked
+3. Set `KURL_API_KEY` to a long random string, the rest is optional
+4. Deploy, then use the `workers.dev` URL it gives
+
 ## Components
 
 - **api**: Cloudflare Workers Python service. Parses the source URL, resolves via ISRC/UPC against the source and target platform APIs (`via=isrc`/`upc`), falls back to a rescue-resolver chain (iTunes, Genius, Last.fm, DuckDuckGo search) for platforms without a native client, then Odesli, then a search-page deep-link (`via=search`). Results cached in KV; every kurl and page view logged to D1 for the `/admin` analytics console. Also handles accounts (OAuth via Spotify/SoundCloud/Google, or email/password) and friend-to-friend messaging with attached kurls.
